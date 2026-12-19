@@ -9,7 +9,7 @@ The practical goal was to let an automation run, inspect the metadata for files 
 
 A screenshot of an initial `GET /v3/assets?limit=100` call shows a “Field required” error. The user has now supplied the successful response after adding `username`; it contains 16 older assets with `has_more: false`. The sanitized repository copy verifies 8 colors, 4 images, 3 logos, and 1 video, with upload timestamps from 2023-06-09 to 2023-06-12 UTC. Those older brand assets do not match the recent Computer Files shown in the screenshot.
 
-A Computer file’s `source.output_id` was tested against `GET /v3/models/videos/{id}`. The captured n8n screen shows a 404 and “Video generation request not found.” The request still had a `limit=100` query parameter from the previous node configuration. The result establishes only that this tested ID was not accepted by that request; a clean rerun without the inherited query parameter would make the record stronger.
+A Computer file’s `source.output_id` was tested against `GET /v3/models/videos/{id}`. The captured n8n screen shows a 404 and “Video generation request not found.” That captured request still had a `limit=100` query parameter from the previous node configuration. The user confirms the lookup was repeated without that parameter and returned the same not-found result; the clean rerun response is not included, so the screenshot documents only the first attempt.
 
 The strongest supported conclusion is that the tests and current public documentation review have not identified a documented public REST operation for listing and retrieving the Computer Files collection. This remains an open product/API question, not a claim that such an endpoint does not exist.
 
@@ -126,6 +126,6 @@ Please confirm whether a documented public REST API operation is available or pl
 ## Limitations
 
 - The current-user response and ChatGPT-connected `list_project_files` result were not supplied as raw payloads. The asset-list response is available in sanitized form in this pack.
-- The Computer file lookup retained a `limit=100` query parameter; repeat cleanly to remove that caveat.
+- The screenshot of the Computer file lookup shows the original request with `limit=100`; a clean rerun with the same reported result is user-confirmed but its response is not attached.
 - The supplied screenshots show visible UI state at capture time and do not independently prove a general API contract.
 - No account data was changed, and no private media assets are included in this pack.

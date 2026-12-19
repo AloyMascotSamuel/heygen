@@ -52,12 +52,10 @@ The user supplied `heygen_assets_16_response.json`; its sanitized copy is includ
 
 Local copies of all supplied screenshots are included under [evidence/screenshots](evidence/screenshots/README.md), with descriptive filenames. They retain browser/account context. These copies were pushed as supplied at the user's direction; redact or replace them if the repository is public. The source files at the original user-supplied paths were left unchanged.
 
-## Before sending externally
+## Evidence status and limitations
 
-- [ ] Re-run the video lookup without `limit=100` and attach the sanitized response.
-- [ ] Attach a sanitized raw response for `/v3/users/me` and the `list_project_files` output, if available.
-- [ ] If the GitHub repository is public, replace the pushed screenshots with clearly redacted copies that remove browser/account identifiers and any IDs that are not needed.
-- [x] Confirm the 16-asset count, timestamps, and record types from the supplied successful response JSON.
-- [x] Keep the current conclusions limited to the evidence described above; do not claim that HeyGen has no Computer Files API.
-- [x] No API key, token, cookie, signed URL, account email, account name, or wallet details are included in this pack.
-- [x] The evidence pack was pushed to the specified GitHub repository; no message was sent to HeyGen.
+The 16-asset response is included in sanitized form and its count, type breakdown, names, and timestamp range have been verified. The user confirms the video lookup was also rerun without the inherited `limit=100` parameter. The screenshots in this repository show the earlier request; a sanitized capture of the clean rerun is not included.
+
+The user also confirms that `/v3/users/me` and the ChatGPT-connected `list_project_files` checks succeeded. Their raw responses are not included in this repository, so those results are documented as user-verified rather than independently inspectable evidence.
+
+The repository is public. The supplied screenshots were pushed as provided and have not been redacted; some show browser/account context and non-secret identifiers. The text and sanitized JSON do not include an API key, access token, cookie, signed URL, email address, account name, or wallet details. HeyGen has not been contacted.
