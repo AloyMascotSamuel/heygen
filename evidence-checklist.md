@@ -15,11 +15,19 @@ This file separates direct evidence from statements reported by the context brie
 ## Reported by context brief, but source payload not attached
 
 - [ ] `GET /v3/users/me` succeeded; response contained username and account/profile fields.
-- [ ] A corrected `/v3/assets` request with `username` returned 16 older assets with June 2023 timestamps.
 - [ ] The ChatGPT-connected HeyGen integration returned 20 `list_project_files` records.
-- [ ] The hosted MCP compatibility statement was previously reviewed by the user. This is now independently checked against the official Help Center page linked in [endpoint-provenance.md](endpoint-provenance.md).
+- [ ] The hosted MCP compatibility statement was previously reviewed by the user. It is independently checked against the official Help Center page linked in [endpoint-provenance.md](endpoint-provenance.md).
 
-The Downloads folder was inspected for files matching HeyGen, API response, asset response, and project-file terms. No raw API response JSON matching these tests was found. Do not describe the missing payloads as inspected or attach synthetic JSON samples as if they were original responses.
+The user supplied `heygen_assets_16_response.json`; its sanitized copy is included in `evidence/api-responses/`. The `/v3/users/me` response and ChatGPT-connected `list_project_files` output are still not attached. Do not describe those missing payloads as inspected or attach synthetic samples as if they were original responses.
+
+## Verified asset-list response
+
+- [x] The corrected request response has 16 entries and `has_more: false`.
+- [x] Type counts are 8 `color`, 4 `image`, 3 `logo`, and 1 `video`.
+- [x] `uploaded_at` spans 2023-06-09T07:40:27Z through 2023-06-12T04:04:33Z.
+- [x] Sanitized JSON preserves response structure and record names/timestamps while redacting asset IDs, folder IDs, space IDs, owner values, and URLs: [sanitized response](evidence/api-responses/heygen_assets_16_response.sanitized.json).
+- [x] Record names, type counts, and timestamps were checked against the supplied response.
+- [x] The successful response is now direct evidence; the official support status and pagination/filter contract for `GET /v3/assets` remain unconfirmed.
 
 ## Current official documentation checks
 
@@ -42,14 +50,14 @@ The Downloads folder was inspected for files matching HeyGen, API response, asse
 | `Screenshot 2026-12-19 102030.png` | Video lookup error and inherited `limit=100` query parameter | Copied as `07-video-lookup-not-found.png`; output ID not reproduced in text |
 | `Screenshot 2026-12-19 102420.png` | Initial asset-list request error | Copied as `08-asset-list-missing-field.png` |
 
-Local copies of all supplied screenshots are included under [evidence/screenshots](evidence/screenshots/README.md), with descriptive filenames. They retain browser/account context and are not yet ready for external sharing. The source files at the original user-supplied paths were left unchanged.
+Local copies of all supplied screenshots are included under [evidence/screenshots](evidence/screenshots/README.md), with descriptive filenames. They retain browser/account context. These copies were pushed as supplied at the user's direction; redact or replace them if the repository is public. The source files at the original user-supplied paths were left unchanged.
 
 ## Before sending externally
 
 - [ ] Re-run the video lookup without `limit=100` and attach the sanitized response.
-- [ ] Attach sanitized raw responses for `/v3/users/me`, corrected `/v3/assets`, and `list_project_files`, if available.
-- [ ] If screenshots are to be shared, make clearly redacted copies that remove browser/account identifiers and any IDs or signed URLs that are not needed.
-- [ ] Confirm the 16-asset count, timestamps, and record names from the successful response JSON.
+- [ ] Attach a sanitized raw response for `/v3/users/me` and the `list_project_files` output, if available.
+- [ ] If the GitHub repository is public, replace the pushed screenshots with clearly redacted copies that remove browser/account identifiers and any IDs that are not needed.
+- [x] Confirm the 16-asset count, timestamps, and record types from the supplied successful response JSON.
 - [x] Keep the current conclusions limited to the evidence described above; do not claim that HeyGen has no Computer Files API.
 - [x] No API key, token, cookie, signed URL, account email, account name, or wallet details are included in this pack.
-- [x] No GitHub repository was created, no content was published, and HeyGen was not contacted.
+- [x] The evidence pack was pushed to the specified GitHub repository; no message was sent to HeyGen.

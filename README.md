@@ -4,7 +4,7 @@ This folder is a local evidence pack for a technical evaluation of whether files
 
 ## Main finding
 
-The tests confirmed API-key authentication and profile lookup, and the supplied evidence shows that HeyGen Computer → Files contained 20 files while Projects → My Projects showed an empty state. The `/v3/videos` test returned an empty `data` array. A separate asset-list attempt first failed because the required `username` parameter was missing; the context brief reports that a corrected request returned 16 older assets, but the response JSON for that successful request was not supplied for direct inspection. A Computer file output ID used with the tested video retrieval route returned “Video generation request not found.”
+The tests confirmed API-key authentication and profile lookup, and the supplied evidence shows that HeyGen Computer → Files contained 20 files while Projects → My Projects showed an empty state. The `/v3/videos` test returned an empty `data` array. The initial asset-list request failed without `username`; the supplied response after adding it contains 16 older assets (`has_more: false`): 8 colors, 4 images, 3 logos, and 1 video, uploaded between 2023-06-09 and 2023-06-12 UTC. A Computer file output ID used with the tested video retrieval route returned “Video generation request not found.”
 
 We have not identified a documented public REST operation that lists and retrieves the HeyGen Computer Files collection. That is an unresolved API coverage question, not proof that no such operation exists.
 
@@ -15,15 +15,15 @@ We have not identified a documented public REST operation that lists and retriev
 - [Questions for HeyGen](questions-for-heygen.md)
 - [Endpoint provenance and official references](endpoint-provenance.md)
 - [Evidence checklist and source inventory](evidence-checklist.md)
-- [Email summary](EMAIL_SUMMARY.md)
 - [Sanitized n8n workflow export](workflow/heygen_retrieve_all_generations.workflow.json)
 - [Supplied screenshot evidence](evidence/screenshots/README.md)
+- [Sanitized asset-list response](evidence/api-responses/heygen_assets_16_response.sanitized.json)
 
 ## Scope
 
 The investigation tested read-only API requests and compared public API results with the HeyGen Projects and Computer interfaces. It also reviewed the documented compatibility of HeyGen’s hosted MCP sign-in with automation platforms.
 
-No account data was changed. No API key, access token, cookie, signed URL, or raw API response is included in this pack. Local copies of all supplied screenshots are included under `evidence/screenshots/` for review. They retain browser/account context and should be redacted before external sharing.
+No account data was changed. No API key, access token, cookie, signed URL, or unredacted API response is included in the text/JSON evidence. The asset-list JSON is sanitized: asset, folder, space, and owner identifiers are redacted, and asset URLs are replaced. The screenshots were pushed as supplied and retain browser/account context and some identifiers; redact or replace them if the repository is public.
 
 ## Reproducing the n8n video-list check
 
@@ -33,4 +33,4 @@ The workflow tests video history only. It does not query the Computer Files coll
 
 ## Evidence and sharing
 
-See [evidence-checklist.md](evidence-checklist.md) for the source inventory, confidence labels, and items that need a clean rerun or missing payload before making stronger claims. Review the sanitized pack before sending it outside your team. Nothing has been published or sent to HeyGen.
+See [evidence-checklist.md](evidence-checklist.md) for the source inventory, confidence labels, and remaining evidence gaps. The repository was pushed to GitHub at the user's direction; HeyGen has not been contacted.

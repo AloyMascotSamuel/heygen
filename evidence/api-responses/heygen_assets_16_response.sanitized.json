@@ -1,0 +1,161 @@
+{
+  "data": [
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_01>",
+      "name": "Background Dark Purple",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "image",
+      "uploaded_at": 1686542673
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_02>",
+      "name": "Background Purple 1",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "image",
+      "uploaded_at": 1686542667
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_03>",
+      "name": "Background Purple 2",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "image",
+      "uploaded_at": 1686542660
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_04>",
+      "name": "Background Light",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "image",
+      "uploaded_at": 1686542649
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_05>",
+      "name": "Logo Main",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "logo",
+      "uploaded_at": 1686541189,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_06>",
+      "name": "Logo Vertical",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "logo",
+      "uploaded_at": 1686541056,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_07>",
+      "name": "Logo Horizontal",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "logo",
+      "uploaded_at": 1686541052,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_08>",
+      "name": "Brand Purple",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310183,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_09>",
+      "name": "Brand Blue",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310135,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_10>",
+      "name": "Grayscale 1",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310121,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_11>",
+      "name": "Grayscale 2",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310089,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_12>",
+      "name": "Grayscale 3",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310059,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_13>",
+      "name": "Grayscale 4",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310046,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_14>",
+      "name": "Grayscale 5",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310027,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_15>",
+      "name": "White",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "color",
+      "uploaded_at": 1686310016,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    },
+    {
+      "folder_id": "<REDACTED_FOLDER_ID>",
+      "id": "<REDACTED_ASSET_ID_16>",
+      "name": "Logo Animation",
+      "owner": "<REDACTED_OWNER>",
+      "space_id": "<REDACTED_SPACE_ID>",
+      "type": "video",
+      "uploaded_at": 1686296427,
+      "url": "<REDACTED_SIGNED_ASSET_URL>"
+    }
+  ],
+  "has_more": false
+}

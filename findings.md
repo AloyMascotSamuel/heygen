@@ -7,7 +7,7 @@
 
 The practical goal was to let an automation run, inspect the metadata for files created in HeyGen Computer, and optionally retrieve an individual file or download URL. During the investigation, the API-key route authenticated, the API-key metadata and current-user endpoints returned successfully, and the public video-list endpoint returned a valid empty result. The HeyGen Projects page showed no videos in My Projects, while Computer → Files showed 20 files. This indicates that those views should be treated as distinct unless HeyGen confirms otherwise.
 
-A screenshot of an initial `GET /v3/assets?limit=100` call shows a “Field required” error. The context brief reports that adding `username` produced 16 older assets with June 2023 timestamps, but the successful response JSON is absent from the supplied files, so that result is recorded as reported context rather than independently verified payload evidence. The names described in the brief did not match the recent Computer Files shown in the screenshot.
+A screenshot of an initial `GET /v3/assets?limit=100` call shows a “Field required” error. The user has now supplied the successful response after adding `username`; it contains 16 older assets with `has_more: false`. The sanitized repository copy verifies 8 colors, 4 images, 3 logos, and 1 video, with upload timestamps from 2023-06-09 to 2023-06-12 UTC. Those older brand assets do not match the recent Computer Files shown in the screenshot.
 
 A Computer file’s `source.output_id` was tested against `GET /v3/models/videos/{id}`. The captured n8n screen shows a 404 and “Video generation request not found.” The request still had a `limit=100` query parameter from the previous node configuration. The result establishes only that this tested ID was not accepted by that request; a clean rerun without the inherited query parameter would make the record stronger.
 
@@ -105,9 +105,9 @@ GET https://api.heygen.com/v3/assets?limit=100
 x-api-key: <stored securely in n8n>
 ```
 
-The visible error says “Bad request - please check your parameters” / “Field required.” The screenshot does not show the required field name. The context brief says the request was retried with a `username` query parameter and returned 16 assets, all with older June 2023 timestamps, including brand backgrounds, logos, colors, and a logo animation. The raw successful response and screenshot are not among the supplied files. We therefore cannot independently verify the corrected request, count, timestamps, fields, or names from the attached evidence.
+The visible error says “Bad request - please check your parameters” / “Field required.” The screenshot does not show the required field name. The supplied `heygen_assets_16_response.json` confirms that the corrected request returned 16 assets with `has_more: false`: 8 `color`, 4 `image`, 3 `logo`, and 1 `video`. Their timestamps span 2023-06-09T07:40:27Z through 2023-06-12T04:04:33Z. The records include brand backgrounds, logos, color assets, and a logo animation. The sanitized copy at [evidence/api-responses/heygen_assets_16_response.sanitized.json](evidence/api-responses/heygen_assets_16_response.sanitized.json) preserves the response structure while replacing IDs, owner values, and URLs.
 
-The current public API reference we reviewed documents asset upload operations, but we did not locate an official reference for `GET /v3/assets` or its `username` parameter. We describe it as a route reported to have worked in this investigation, with its support status unconfirmed.
+The current public API reference we reviewed documents asset upload operations, but we did not locate an official reference for `GET /v3/assets` or its `username` parameter. We verified that the corrected request returned the supplied 16-record response; the endpoint's official support status, filters, and pagination contract remain unconfirmed.
 
 ![Initial asset-list request failed with a required-field error](evidence/screenshots/08-asset-list-missing-field.png)
 
@@ -117,7 +117,7 @@ HeyGen’s current Help Center documentation says automation platforms such as n
 
 ## Main discovery and product impact
 
-The visible Computer Files collection, the Projects empty state, the `/v3/videos` result, and the reported `/v3/assets` result do not currently line up as one discoverable programmatic collection. For an automation workflow to inspect and route agent-created work, developers need a documented way to list Computer files, retrieve their metadata, and obtain file bytes or a temporary download URL. The tests have not established whether those capabilities exist, whether another identifier is needed, or whether the Computer collection is intentionally separate.
+The visible Computer Files collection, the Projects empty state, the `/v3/videos` result, and the verified `/v3/assets` result do not currently line up as one discoverable programmatic collection. For an automation workflow to inspect and route agent-created work, developers need a documented way to list Computer files, retrieve their metadata, and obtain file bytes or a temporary download URL. The tests have not established whether those capabilities exist, whether another identifier is needed, or whether the Computer collection is intentionally separate.
 
 ## Recommended clarification from HeyGen
 
@@ -125,7 +125,7 @@ Please confirm whether a documented public REST API operation is available or pl
 
 ## Limitations
 
-- The successful `/v3/assets` response, the current-user response, and the ChatGPT-connected `list_project_files` result were not supplied as raw payloads.
+- The current-user response and ChatGPT-connected `list_project_files` result were not supplied as raw payloads. The asset-list response is available in sanitized form in this pack.
 - The Computer file lookup retained a `limit=100` query parameter; repeat cleanly to remove that caveat.
 - The supplied screenshots show visible UI state at capture time and do not independently prove a general API contract.
 - No account data was changed, and no private media assets are included in this pack.

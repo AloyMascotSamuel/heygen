@@ -15,4 +15,4 @@ These eight files are local copies of all screenshots supplied for this evaluati
 
 ## Sharing status
 
-These are original local copies, not redacted publication assets. Some screenshots include browser tabs, an account avatar, a key identifier, or a test output identifier. Keep them in this local evidence pack until those areas have been reviewed and redacted for any external sharing. The Markdown findings use the screenshots as local evidence references; no screenshot has been sent or published.
+These are original copies, not redacted publication assets. Some screenshots include browser tabs, an account avatar, a key identifier, or a test output identifier. The copies were included in the GitHub push at the user's direction; if the repository is public, replace them with redacted copies. The Markdown findings use the screenshots as local evidence references.
