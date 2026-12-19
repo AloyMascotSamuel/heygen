@@ -30,4 +30,4 @@ The current reference reviewed does not document an operation for listing the He
 
 ## Publication status
 
-The repository is public. The supplied screenshots were pushed as provided and retain browser/account context and non-secret identifiers. The text and sanitized JSON contain no API key, access token, cookie, signed URL, email address, account name, or wallet details. HeyGen has not been contacted.
+The repository is public. Its current screenshots are redacted: browser chrome, profile images, key and output IDs, and Computer file names and thumbnails are obscured. Earlier public commits still contain the unredacted images; removing those versions would require rewriting repository history. The text and sanitized JSON contain no API key, access token, cookie, signed URL, email address, account name, or wallet details. HeyGen has not been contacted.

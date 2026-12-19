@@ -23,7 +23,7 @@ The supplied screenshot `Screenshot 2026-12-19 100356.png` shows the HeyGen Proj
 
 ### Computer → Files
 
-The supplied screenshot `Screenshot 2026-12-19 100451.png` shows the Computer Files tab and a count of 20 files. The visible columns include name, model, type, creator, last modified, and size. Visible examples include `build_reference_video.py`, `AI_Employee_Explainer_Reference_Style.mp4`, `AI Employee Mascot Animation`, two `.webp` images, `premium_review.jpg`, and `build_premium.py`. The screenshots show separate Projects and Computer views; they do not establish that either view is the same collection as public API resources.
+The supplied screenshot shows the Computer Files tab and a count of 20 files. The public copy blurs file names and thumbnails while preserving the visible metadata columns for model, type, creator, last modified, and size. The screenshots show separate Projects and Computer views; they do not establish that either view is the same collection as public API resources.
 
 ![HeyGen Computer Files table showing 20 files](evidence/screenshots/05-computer-files-list.png)
 

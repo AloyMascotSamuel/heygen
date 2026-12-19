@@ -1,6 +1,6 @@
 # Screenshot evidence
 
-These eight files are local copies of all screenshots supplied for this evaluation. They are retained at original resolution for review. `03-video-list-empty-code-output-duplicate.png` is a second capture of the same Code-node result shown in screenshot 01, so it is kept for completeness but is not separate evidence.
+These eight files are redacted copies of the screenshots supplied for this evaluation. They retain the original image dimensions. `03-video-list-empty-code-output-duplicate.png` is a second capture of the same Code-node result shown in screenshot 01, so it is kept for completeness but is not separate evidence.
 
 | File | Evidence | Related test |
 |---|---|---|
@@ -15,4 +15,4 @@ These eight files are local copies of all screenshots supplied for this evaluati
 
 ## Sharing status
 
-These are original copies, not redacted publication assets. The public repository contains them as supplied. Some screenshots show browser tabs, an account avatar, a key identifier, or a test output identifier. The Markdown findings use them as evidence for the captured UI state.
+The public copies blur the browser tabs and address bars, hide the browser and HeyGen profile images, and obscure the API key ID, video output ID, and Computer file names and thumbnails. The workflow results, endpoint/error text, 20-file count, and file metadata columns remain visible. The unmodified supplied screenshots are kept locally in the ignored `evidence/source-screenshots/` folder. Earlier public commits still contain the unredacted images; removing those versions would require rewriting repository history.

@@ -23,7 +23,7 @@ The current HeyGen API reference documents video listing, individual video and m
 
 The investigation tested read-only API requests and compared public API results with the HeyGen Projects and Computer interfaces. It also reviewed the documented compatibility of HeyGen’s hosted MCP sign-in with automation platforms.
 
-No account data was changed. The text and sanitized JSON contain no API key, access token, cookie, signed URL, email address, account name, or wallet details. The asset-list JSON replaces asset, folder, space, and owner identifiers and all asset URLs. The screenshots in the public repository were pushed as supplied and retain browser/account context and non-secret identifiers.
+No account data was changed. The text and sanitized JSON contain no API key, access token, cookie, signed URL, email address, account name, or wallet details. The asset-list JSON replaces asset, folder, space, and owner identifiers and all asset URLs. The public screenshots blur browser chrome and profile images, and obscure the API key ID, video output ID, file names, and thumbnails.
 
 ## Reproducing the n8n video-list check
 
