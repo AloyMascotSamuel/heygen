@@ -1,0 +1,140 @@
+{
+  "name": "HeyGen - Retrieve All Generations",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3a7c4b2e-6e2c-4e83-a32e-1b5a1b2d1001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.heygen.com/v3/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "REPLACE_WITH_YOUR_HEYGEN_API_KEY"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "token",
+                    "value": "={{ $response.body.next_token }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ !$response.body.has_more }}",
+              "requestInterval": 250,
+              "limitPagesFetched": true,
+              "maxRequests": 1000
+            }
+          }
+        }
+      },
+      "id": "3a7c4b2e-6e2c-4e83-a32e-1b5a1b2d1002",
+      "name": "Get All HeyGen Videos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "notesInFlow": true,
+      "notes": "Replace the x-api-key header value with your HeyGen API key. Pagination follows next_token until has_more is false. This endpoint lists account videos, not every image/audio/library asset."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The HTTP Request node returns one item per page.\n // Flatten each page's data array into one n8n item per video.\nconst pages = $input.all();\nconst videos = pages.flatMap((page) => {\n  const body = page.json?.body ?? page.json;\n  return Array.isArray(body?.data) ? body.data : [];\n});\n\nreturn videos.map((video) => ({\n  json: {\n    ...video,\n    created_at_iso: video.created_at\n      ? new Date(Number(video.created_at) * 1000).toISOString()\n      : null,\n    completed_at_iso: video.completed_at\n      ? new Date(Number(video.completed_at) * 1000).toISOString()\n      : null,\n  },\n}));"
+      },
+      "id": "3a7c4b2e-6e2c-4e83-a32e-1b5a1b2d1003",
+      "name": "Flatten Video Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ],
+      "notesInFlow": true,
+      "notes": "Outputs one item per video and retains every field returned by HeyGen, including URLs, status, delivery metadata and failure details."
+    },
+    {
+      "parameters": {
+        "content": "## HeyGen video history retrieval\n\n1. Replace the placeholder `x-api-key` value in **Get All HeyGen Videos**.\n2. Execute the workflow manually.\n3. **Flatten Video Results** outputs one item per video, preserving the full API record.\n\n**Scope note:** This workflow retrieves all videos exposed by `GET /v3/videos`, including videos created outside n8n when the API key can read them. It does not claim to retrieve every generated image, audio file, uploaded asset or project-library item; those require separate supported endpoints or library access.",
+        "height": 300,
+        "width": 440,
+        "color": 5
+      },
+      "id": "3a7c4b2e-6e2c-4e83-a32e-1b5a1b2d1004",
+      "name": "Read Me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -80
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get All HeyGen Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All HeyGen Videos": {
+      "main": [
+        [
+          {
+            "node": "Flatten Video Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f2387a2f-fc2c-4bbe-b72e-791d5d5d17a8",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
