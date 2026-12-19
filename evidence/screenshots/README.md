@@ -15,4 +15,4 @@ These eight files are redacted copies of the screenshots supplied for this evalu
 
 ## Sharing status
 
-The public copies blur the browser tabs and address bars, hide the browser and HeyGen profile images, and obscure the API key ID, video output ID, and Computer file names and thumbnails. The workflow results, endpoint/error text, 20-file count, and file metadata columns remain visible. The unmodified supplied screenshots are kept locally in the ignored `evidence/source-screenshots/` folder. Earlier public commits still contain the unredacted images; removing those versions would require rewriting repository history.
+The public copies blur the browser tabs and address bars, hide the browser and HeyGen profile images, and obscure the API key ID, video output ID, and Computer file names and thumbnails. The workflow results, endpoint/error text, 20-file count, and file metadata columns remain visible. The unmodified supplied screenshots are kept locally in the ignored `evidence/source-screenshots/` folder. The public branch history has been rewritten to exclude the unredacted screenshot versions.
