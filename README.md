@@ -1,10 +1,10 @@
 # HeyGen API and Computer Files evaluation
 
-This folder is a local evidence pack for a technical evaluation of whether files created in HeyGen Computer can be listed and retrieved from an automation such as n8n. It is prepared as a reference for follow-up with the HeyGen product and developer teams.
+This folder is an evidence pack for my evaluation of whether files created in HeyGen Computer can be listed and retrieved through an automation such as n8n. I prepared it as a reference for the HeyGen product and developer teams.
 
 ## Main finding
 
-The account owner verified API-key authentication, profile lookup, and API-key metadata retrieval. The Projects page showed no videos; Computer → Files showed 20 files. `GET /v3/videos` returned an empty `data` array. The corrected `GET /v3/assets` request returned 16 older assets (`has_more: false`): 8 colors, 4 images, 3 logos, and 1 video, uploaded between 2023-06-09 and 2023-06-12 UTC. A Computer file’s `source.output_id` returned “Video generation request not found” when passed to the documented `GET /v3/models/videos/{video_id}` operation.
+I verified API-key authentication, profile lookup, and API-key metadata retrieval. Projects → My Projects showed no videos; Computer → Files showed 20 files. My `GET /v3/videos` request returned an empty `data` array. The corrected `GET /v3/assets` request returned 16 older assets (`has_more: false`): 8 colors, 4 images, 3 logos, and 1 video, uploaded between 2023-06-09 and 2023-06-12 UTC. When I passed a Computer file’s `source.output_id` to the documented `GET /v3/models/videos/{video_id}` operation, it returned “Video generation request not found.”
 
 The current HeyGen API reference documents video listing, individual video and model-video retrieval, and individual asset retrieval. It does not document a collection-list operation for HeyGen Computer → Files. The tested `/v3/assets` collection request returned 16 records, but its support and pagination contract are not documented in the reference reviewed. The product question is which supported API operation maps to Computer Files.
 
@@ -21,7 +21,7 @@ The current HeyGen API reference documents video listing, individual video and m
 
 ## Scope
 
-The investigation tested read-only API requests and compared public API results with the HeyGen Projects and Computer interfaces. It also reviewed the documented compatibility of HeyGen’s hosted MCP sign-in with automation platforms.
+I tested read-only API requests and compared their results with HeyGen Projects and Computer. I also reviewed HeyGen’s published guidance on hosted MCP sign-in with automation platforms.
 
 No account data was changed. The text and sanitized JSON contain no API key, access token, cookie, signed URL, email address, account name, or wallet details. The asset-list JSON replaces asset, folder, space, and owner identifiers and all asset URLs. The public screenshots blur browser chrome and profile images, and obscure the API key ID, video output ID, file names, and thumbnails.
 

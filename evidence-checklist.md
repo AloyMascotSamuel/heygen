@@ -1,6 +1,6 @@
 # Evidence register
 
-This register identifies the artifacts behind each finding and separates attached evidence, account-owner-confirmed tests, and official documentation.
+This register identifies the artifacts behind each finding and separates attached evidence, tests I ran, and official documentation.
 
 ## Attached evidence
 
@@ -12,11 +12,11 @@ This register identifies the artifacts behind each finding and separates attache
 - The first `GET /v3/assets?limit=100` request returned “Field required.” Screenshot 08 shows the request without `username`.
 - The corrected asset-list response contains 16 records and `has_more: false`. The public repository contains a sanitized copy at [evidence/api-responses/heygen_assets_16_response.sanitized.json](evidence/api-responses/heygen_assets_16_response.sanitized.json). It preserves names, types, timestamps, and response structure while redacting IDs, owner values, and URLs.
 
-## Account-owner-confirmed tests
+## Tests I ran
 
-- The account owner verified that `GET /v3/users/me` succeeded and returned the account profile and username. The raw payload is not published because it contains personal and billing fields.
-- `GET /v3/models/videos/{video_id}` was repeated without `limit=100` and returned the same not-found result for the Computer file’s `source.output_id`. The clean rerun response is not attached; screenshot 07 documents the first request.
-- The account owner verified that the connected HeyGen integration’s `list_project_files(scope="all", limit=100)` returned 20 records. The raw integration output is not included. This confirms the connected integration’s behavior, not a public REST endpoint or n8n access.
+- I verified that `GET /v3/users/me` succeeded and returned my account profile and username. I have not published the raw payload because it contains personal and billing fields.
+- I repeated `GET /v3/models/videos/{video_id}` without `limit=100`; it returned the same not-found result for the Computer file’s `source.output_id`. The clean rerun response is not attached; screenshot 07 documents the first request.
+- I used the connected HeyGen integration’s `list_project_files(scope="all", limit=100)` and got 20 records. The raw integration output is not included. This confirms the connected integration’s behavior, not public REST availability or n8n access.
 
 ## Official documentation checked on 19 December 2026
 

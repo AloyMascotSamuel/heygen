@@ -5,11 +5,11 @@
 
 ## Executive summary
 
-The practical goal was to let an automation inspect metadata for files created in HeyGen Computer and optionally retrieve an individual file or download URL. The account owner verified API-key authentication, `GET /v3/api_keys/self`, and `GET /v3/users/me`. `GET /v3/videos` returned `data: []` and `has_more: false`. In the web app, Projects → My Projects showed an empty state while Computer → Files showed 20 files. The Projects page and Computer Files table are separate UI views; the API calls below did not return the Computer Files table’s records.
+I wanted an automation to inspect metadata for files created in HeyGen Computer and optionally retrieve an individual file or download URL. I verified API-key authentication, `GET /v3/api_keys/self`, and `GET /v3/users/me`. My `GET /v3/videos` request returned `data: []` and `has_more: false`. In the web app, Projects → My Projects showed an empty state while Computer → Files showed 20 files. These are separate UI views; the API calls below did not return the Computer Files table’s records.
 
-A screenshot of an initial `GET /v3/assets?limit=100` call shows a “Field required” error. The user has now supplied the successful response after adding `username`; it contains 16 older assets with `has_more: false`. The sanitized repository copy verifies 8 colors, 4 images, 3 logos, and 1 video, with upload timestamps from 2023-06-09 to 2023-06-12 UTC. Those older brand assets do not match the recent Computer Files shown in the screenshot.
+My initial `GET /v3/assets?limit=100` call returned a “Field required” error. After I added `username`, the request returned 16 older assets with `has_more: false`. The sanitized repository copy confirms 8 colors, 4 images, 3 logos, and 1 video, with upload timestamps from 2023-06-09 to 2023-06-12 UTC. Those older brand assets do not match the recent Computer Files shown in the screenshot.
 
-A Computer file’s `source.output_id` was tested against `GET /v3/models/videos/{video_id}`. The API returned 404 with “Video generation request not found.” The first captured request still had a `limit=100` query parameter from the previous node configuration. The account owner repeated the lookup without that parameter and received the same result; the clean rerun response is not included.
+I tested a Computer file’s `source.output_id` against `GET /v3/models/videos/{video_id}`. The API returned 404 with “Video generation request not found.” The first captured request still had a `limit=100` query parameter from the previous node configuration. I repeated the lookup without that parameter and got the same result; the clean rerun response is not included.
 
 The current public reference documents video listing, model-video retrieval, and retrieval of an individual asset. It does not document a collection-list operation for Computer → Files. The tested `/v3/assets` request returned 16 assets, but the reference does not document that collection request or its pagination contract. The open product question is which supported operation lists and retrieves Computer Files.
 
@@ -29,7 +29,7 @@ The supplied screenshot shows the Computer Files tab and a count of 20 files. Th
 
 ### HeyGen integration connected to ChatGPT
 
-The account owner called the connected HeyGen integration’s `list_project_files` operation with `scope="all"` and `limit=100`; it returned 20 records with file metadata. This verifies the connected integration’s ability to list those files. The raw tool response is not in this repository, and the result does not establish that n8n can call the same operation or that it is a public REST endpoint.
+I called the connected HeyGen integration’s `list_project_files` operation with `scope="all"` and `limit=100`; it returned 20 records with file metadata. The raw tool response is not in this repository. This result confirms that the connected integration can list those files; it does not establish that n8n can call the same operation or that it is a public REST endpoint.
 
 ### Public REST API
 
@@ -81,7 +81,7 @@ GET https://api.heygen.com/v3/users/me
 x-api-key: <stored securely in n8n>
 ```
 
-The account owner verified that this request succeeded and returned the account username and profile fields. The response also contains personal and billing information, so the raw payload is not included in the public repository. HeyGen documents this endpoint as returning profile and billing information.
+I verified that this request succeeded and returned my username and profile fields. The response also contains personal and billing information, so I have not included the raw payload in the public repository. HeyGen documents this endpoint as returning profile and billing information.
 
 ### 4. Retrieve one Computer video by its output ID
 
@@ -90,7 +90,7 @@ GET https://api.heygen.com/v3/models/videos/<REDACTED_COMPUTER_FILE_OUTPUT_ID>?l
 x-api-key: <stored securely in n8n>
 ```
 
-HeyGen documents `GET /v3/models/videos/{video_id}` as the status and result lookup for videos created by `POST /v3/models/videos` ([Get HeyGen Video](https://www.heygen.com/docs/reference/get-heygen-video), [Create HeyGen Video](https://www.heygen.com/docs/reference/create-heygen-video)). The account owner supplied a Computer file’s `source.output_id` to this operation; the API returned 404 with “Video generation request not found.” The first captured request also carried an unrelated `limit=100` parameter. The account owner repeated the lookup without that parameter and received the same result. This proves that this Computer output ID was not accepted as a model-video ID; it does not establish how to retrieve the Computer file itself.
+HeyGen documents `GET /v3/models/videos/{video_id}` as the status and result lookup for videos created by `POST /v3/models/videos` ([Get HeyGen Video](https://www.heygen.com/docs/reference/get-heygen-video), [Create HeyGen Video](https://www.heygen.com/docs/reference/create-heygen-video)). I passed a Computer file’s `source.output_id` to this operation; the API returned 404 with “Video generation request not found.” The first captured request also carried an unrelated `limit=100` parameter. I repeated the lookup without that parameter and received the same result. This establishes that this Computer output ID was not accepted as a model-video ID; it does not establish how to retrieve the Computer file itself.
 
 ![Video lookup returned not found](evidence/screenshots/07-video-lookup-not-found.png)
 
@@ -103,9 +103,9 @@ GET https://api.heygen.com/v3/assets?limit=100
 x-api-key: <stored securely in n8n>
 ```
 
-The visible error says “Bad request - please check your parameters” / “Field required.” The screenshot does not show the required field name. The supplied `heygen_assets_16_response.json` confirms that the corrected request returned 16 assets with `has_more: false`: 8 `color`, 4 `image`, 3 `logo`, and 1 `video`. Their timestamps span 2023-06-09T07:40:27Z through 2023-06-12T04:04:33Z. The records include brand backgrounds, logos, color assets, and a logo animation. The sanitized copy at [evidence/api-responses/heygen_assets_16_response.sanitized.json](evidence/api-responses/heygen_assets_16_response.sanitized.json) preserves the response structure while replacing IDs, owner values, and URLs.
+The visible error says “Bad request - please check your parameters” / “Field required.” The screenshot does not show the required field name. After I added `username`, my request returned 16 assets with `has_more: false`: 8 `color`, 4 `image`, 3 `logo`, and 1 `video`. Their timestamps span 2023-06-09T07:40:27Z through 2023-06-12T04:04:33Z. The records include brand backgrounds, logos, color assets, and a logo animation. I supplied the original response JSON; the sanitized copy at [evidence/api-responses/heygen_assets_16_response.sanitized.json](evidence/api-responses/heygen_assets_16_response.sanitized.json) preserves its structure while replacing IDs, owner values, and URLs.
 
-The current public reference documents individual asset retrieval at `GET /v3/assets/{asset_id}` ([Get Asset](https://www.heygen.com/docs/reference/get-asset)); it does not list a collection endpoint for `GET /v3/assets`. The account owner’s corrected `GET /v3/assets?username=…&limit=100` request returned the supplied 16-record response. The response verifies that this request worked; the public support status, filters, and pagination contract for the collection route remain undocumented in the reference reviewed.
+The current public reference documents individual asset retrieval at `GET /v3/assets/{asset_id}` ([Get Asset](https://www.heygen.com/docs/reference/get-asset)); it does not list a collection endpoint for `GET /v3/assets`. My corrected `GET /v3/assets?username=…&limit=100` request returned 16 records. This confirms that the request worked in my test; the public support status, filters, and pagination contract for the collection route remain undocumented in the reference reviewed.
 
 ![Initial asset-list request failed with a required-field error](evidence/screenshots/08-asset-list-missing-field.png)
 
@@ -123,7 +123,7 @@ Please confirm whether a documented public REST API operation is available or pl
 
 ## Limitations
 
-- The raw current-user and ChatGPT-connected integration responses are not published. The account owner verified those results; this report identifies them as owner-confirmed rather than attaching the underlying payloads.
-- The clean Computer-ID lookup rerun is owner-confirmed; the attached screenshot documents the earlier request with `limit=100`.
+- I verified that the current-user request succeeded and that the connected HeyGen integration returned 20 file records. I have not published those raw responses: the current-user payload contains personal and billing fields, and the integration output was not captured in this evidence pack.
+- I repeated the Computer-ID lookup without `limit=100` and received the same not-found result. The attached screenshot documents the first request, which still included that parameter; the clean rerun response is not attached.
 - UI screenshots document captured states. API support and resource mapping are based on the official reference links in [endpoint provenance](endpoint-provenance.md).
 - No account data was changed, and no private media assets are included in this pack.
