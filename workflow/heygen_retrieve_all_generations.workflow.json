@@ -69,7 +69,7 @@
         300
       ],
       "notesInFlow": true,
-      "notes": "Replace the x-api-key header value with your HeyGen API key. Pagination follows next_token until has_more is false. This endpoint lists account videos, not every image/audio/library asset."
+      "notes": "Use an n8n credential for the x-api-key header; do not paste a live key into a shared export. Pagination follows next_token until has_more is false. This endpoint lists videos, not every Computer file or asset."
     },
     {
       "parameters": {
@@ -89,7 +89,7 @@
     },
     {
       "parameters": {
-        "content": "## HeyGen video history retrieval\n\n1. Replace the placeholder `x-api-key` value in **Get All HeyGen Videos**.\n2. Execute the workflow manually.\n3. **Flatten Video Results** outputs one item per video, preserving the full API record.\n\n**Scope note:** This workflow retrieves all videos exposed by `GET /v3/videos`, including videos created outside n8n when the API key can read them. It does not claim to retrieve every generated image, audio file, uploaded asset or project-library item; those require separate supported endpoints or library access.",
+        "content": "## HeyGen video history retrieval\n\n1. Configure an n8n credential and use it for the x-api-key header.\n2. Execute the workflow manually.\n3. **Flatten Video Results** outputs one item per returned video, preserving the API record.\n\n**Scope:** This workflow pages through videos readable by the API key via GET /v3/videos. It does not list HeyGen Computer Files or every workspace asset.",
         "height": 300,
         "width": 440,
         "color": 5
